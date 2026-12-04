@@ -11,7 +11,12 @@
             font-family: Arial, sans-serif;
         }
 
+        video {
+            width: 100%;
+        }
+
         #errorScreen {
+            display: none;
             position: fixed;
             inset: 0;
             background: #f4f4f4;
@@ -24,14 +29,19 @@
             padding: 10px 20px;
             cursor: pointer;
         }
-
-        #video1 {
-            width: 100%;
-        }
     </style>
 </head>
 
 <body>
+
+    <video id="explainVideo" muted autoplay playsinline>
+        <source src="explain.mp4" type="video/mp4">
+        Your browser does not support HTML5 video.
+    </video>
+
+    <video id="video1" playsinline style="display:none;">
+        <source src="jumpscare.mp4" type="video/mp4">
+    </video>
 
     <div id="errorScreen">
         <h1>⚠ Application Error</h1>
@@ -50,25 +60,29 @@
         <button onclick="startVideo()">Dismiss</button>
     </div>
 
-    <video id="video1" muted playsinline>
-        <source src="jumpscare.mp4" type="video/mp4">
-        Your browser does not support HTML5 video.
-    </video>
-
     <script>
+    const explainVideo = document.getElementById('explainVideo');
     const video = document.getElementById('video1');
     const errorScreen = document.getElementById('errorScreen');
 
+    // After explanation video finishes
+    explainVideo.onended = function() {
+        explainVideo.style.display = 'none';
+        errorScreen.style.display = 'block';
+    };
+
+    // After dismissing the fake error
     function startVideo() {
         errorScreen.style.display = 'none';
+        video.style.display = 'block';
 
         video.play().catch(error => {
             console.log("Playback failed:", error);
         });
     }
 
+    // After jumpscare video finishes
     video.onended = function() {
-
         alert("r");
         alert("i");
         alert("c");
