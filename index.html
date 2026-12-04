@@ -6,104 +6,83 @@
     <meta charset="UTF-8">
 
     <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
         #errorScreen {
-            display: none;
             position: fixed;
             inset: 0;
             background: #f4f4f4;
             color: #222;
-            font-family: Arial, sans-serif;
             padding: 60px 10%;
             z-index: 9999;
-        }
-
-        #errorScreen h1 {
-            font-size: 30px;
         }
 
         #errorScreen button {
             padding: 10px 20px;
             cursor: pointer;
         }
+
+        #video1 {
+            width: 100%;
+        }
     </style>
 </head>
 
 <body>
 
-    <video id="video1" autoplay muted playsinline>
-        <source src="jumpscare.mp4" type="video/mp4">
-        Your browser does not support HTML5 video.
-    </video>
-
     <div id="errorScreen">
         <h1>⚠ Application Error</h1>
         <h2>Unexpected playback exception</h2>
 
-        <p>
-            An unexpected error occurred while processing
-            the requested media resource.
-        </p>
+        <p>An unexpected error occurred while processing the requested media resource.</p>
 
         <p><b>Error code:</b> MEDIA_0x80004005</p>
         <p><b>Details:</b> Unknown playback state detected.</p>
 
         <hr>
 
-        <p>
-            If you are not the host of this session,
-            you may safely ignore this warning.
-        </p>
+        <p>If you are not the host of this session, you may safely ignore this warning.</p>
+        <p>If you are the host, please check the media configuration and continue.</p>
 
-        <p>
-            If you are the host, please check the media
-            configuration and continue.
-        </p>
-
-        <button onclick="
-            document.getElementById('errorScreen').style.display='none';
-        ">
-            Dismiss
-        </button>
+        <button onclick="startVideo()">Dismiss</button>
     </div>
+
+    <video id="video1" muted playsinline>
+        <source src="jumpscare.mp4" type="video/mp4">
+        Your browser does not support HTML5 video.
+    </video>
 
     <script>
     const video = document.getElementById('video1');
     const errorScreen = document.getElementById('errorScreen');
 
-    video.play().catch(error => {
-        console.log("Autoplay failed:", error);
-    });
+    function startVideo() {
+        errorScreen.style.display = 'none';
+
+        video.play().catch(error => {
+            console.log("Playback failed:", error);
+        });
+    }
 
     video.onended = function() {
 
-        // Display fake error
-        errorScreen.style.display = 'block';
+        alert("r");
+        alert("i");
+        alert("c");
+        alert("k");
 
-        // Wait 4 seconds
-        setTimeout(function() {
+        const answer = confirm("astley");
 
-            errorScreen.style.display = 'none';
-
-            // Four dialogs
-            alert("r");
-            alert("i");
-            alert("c");
-            alert("k");
-
-            // Final choice
-            const answer = confirm("astley");
-
-            if (answer) {
-                window.location.replace(
-                    "https://www.youtube.com/watch?v=yPYZpwSpKmA&autoplay=1"
-                );
-            } else {
-                window.location.replace(
-                    "https://www.google.com"
-                );
-            }
-
-        }, 4000);
+        if (answer) {
+            window.location.replace(
+                "https://www.youtube.com/watch?v=yPYZpwSpKmA&autoplay=1"
+            );
+        } else {
+            window.location.replace("https://www.google.com");
+        }
     };
     </script>
 
